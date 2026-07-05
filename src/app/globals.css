@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-text: #111827;
+  --color-text-secondary: #64748b;
+  --color-background: #f8fafc;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-highlight: #dbeafe;
+  --color-error: #dc2626;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #111827;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-card shadow-md;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-text shadow-sm transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .btn-primary {
+    @apply rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-hover active:scale-[0.98];
+  }
+
+  .btn-preset {
+    @apply rounded-lg px-3 py-2 text-sm font-medium transition;
+  }
+
+  .btn-preset-active {
+    @apply bg-primary text-white shadow-sm hover:bg-primary-hover;
+  }
+
+  .btn-preset-inactive {
+    @apply border border-border bg-card text-text hover:bg-highlight;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-sm font-medium text-text;
+  }
+
+  .text-muted {
+    @apply text-text-secondary;
+  }
+
+  .error-box {
+    @apply rounded-lg border border-error/30 bg-red-50 px-4 py-3 text-sm text-error;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-text;
+  }
+
+  .section-desc {
+    @apply mt-1 text-sm text-text-secondary;
+  }
+
+  .fuel-range {
+    @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-border accent-primary;
+  }
+
+  .fuel-range::-webkit-slider-thumb {
+    @apply h-5 w-5 cursor-pointer appearance-none rounded-full border-2 border-white bg-primary shadow-md;
+  }
+
+  .fuel-range::-moz-range-thumb {
+    @apply h-5 w-5 cursor-pointer rounded-full border-2 border-white bg-primary shadow-md;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold text-primary;
+  }
+}
